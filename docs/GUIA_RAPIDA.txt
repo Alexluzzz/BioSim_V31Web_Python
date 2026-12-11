@@ -1,0 +1,16 @@
+BIOSIM V31 - GUIA RAPIDA
+=======================
+1. Extrae BioSim_V31_Pagina_Interactiva_Python.zip.
+2. Abre la carpeta extraida y haz doble clic en INICIAR_EN_WINDOWS.bat.
+3. El navegador abrira http://127.0.0.1:8765.
+4. Cambia trioleina, metanol, temperatura, presion y dimensiones.
+5. Pulsa Ejecutar simulacion Python.
+6. El calculo real se realiza en Python y se muestran conversion, FAME
+   teorico, volumen, tiempo espacial y balance.
+7. Abre Resultados DWSIM para consultar los casos guardados.
+8. Abre Codigo Python para leer/descargar el codigo fuente.
+9. Cierra la terminal o pulsa Ctrl+C cuando termines.
+
+NO ejecutes web/index.html aislado porque necesita el servidor Python.
+NO se ejecuta DWSIM en vivo, solo se leen estados guardados.
+Port 8765 evita conflictos con tu otra aplicacion Streamlit (8501).
