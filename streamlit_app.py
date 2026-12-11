@@ -1,4 +1,4 @@
-"""BioSim V31 para Streamlit Community Cloud (interfaz alternativa gratuita).
+"""BioSim V32 para Streamlit Community Cloud (interfaz alternativa gratuita).
 
 La aplicacion de escritorio con diseño propio esta en app.py y web/.
 Ambas reutilizan exactamente el motor core/pfr.py.
@@ -11,11 +11,12 @@ import io
 import streamlit as st
 
 from core.pfr import Entradas, simular, DIAMETRO_NOM_MM, LONGITUD_NOM_M
+from core.economia import evaluar, DEFAULT
 
 ROOT = Path(__file__).resolve().parent
-REF = json.loads((ROOT / 'data' / 'referencias_dwsim_v31.json').read_text(encoding='utf-8'))
+REF = json.loads((ROOT / 'data' / 'referencias_dwsim_v32.json').read_text(encoding='utf-8'))
 
-st.set_page_config(page_title='BioSim V31 · Biodiésel',page_icon='⚗',layout='wide',initial_sidebar_state='expanded')
+st.set_page_config(page_title='BioSim V32 · Biodiésel',page_icon='⚗',layout='wide',initial_sidebar_state='expanded')
 st.markdown("""
 <style>
   .stApp{background:#f7f7f6;color:#141414}
@@ -26,11 +27,28 @@ st.markdown("""
 </style>
 """,unsafe_allow_html=True)
 
-st.sidebar.markdown('## BioSim V31')
+st.sidebar.markdown('## BioSim V32')
 st.sidebar.caption('Laboratorio digital · UNAC / Grupo 02')
-view=st.sidebar.radio('Navegación',['Reactor PFR','Resultados DWSIM','Código Python','Método y límites'])
+view=st.sidebar.radio('Navegación',['Portada','Reactor PFR','Resultados DWSIM','Balance económico','Bibliografía y matrices','Código Python','Método y límites'])
 st.sidebar.divider()
 st.sidebar.caption('Modelo cinético calculado con Python. Los datos DWSIM son estados guardados; no hay motor DWSIM en la web.')
+
+if view=='Portada':
+    t=json.loads((ROOT/'data'/'equipo_v32.json').read_text(encoding='utf-8'))
+    st.caption(f"{t['universidad'].upper()} / {t['facultad'].upper()}")
+    st.title('BioSim V32')
+    st.subheader('Simulación y análisis de la producción de biodiésel')
+    st.write('Plataforma académica con un PFR calculado en Python y resultados DWSIM V31 guardados. Incluye evaluación económica parcial, referencias y matrices.')
+    st.divider()
+    a,b=st.columns([1.5,1])
+    with a:
+        st.subheader('Autores del artículo — Grupo 02')
+        for n in t['autores']: st.markdown('- '+n)
+    with b:
+        st.subheader('Asesor del artículo científico')
+        st.markdown('**'+t['asesor']+'**')
+        st.caption(t['curso']+' · '+t['periodo'])
+    st.info('Los datos DWSIM son estados guardados; las predicciones PFR y las cuentas económicas son modelos Python. No constituye validación experimental integral ni evaluación de rentabilidad.')
 
 if view=='Reactor PFR':
     st.caption('01 / SIMULACIÓN PARAMÉTRICA')
@@ -86,6 +104,12 @@ elif view=='Resultados DWSIM':
     c[1].metric('TG MEJORADO',f"{m['X_TG_pct']:.4f} %")
     c[2].metric('MeOH recuperado',f"{m['metanol_recuperado_kg_h']:.4f} kg/h")
     c[3].metric('Ahorro de MeOH fresco',f"{100*(1-m['metanol_fresco_kg_h']/b['metanol_fresco_kg_h']):.2f} %")
+    st.subheader('Auditoría energética V32 sobre estados guardados')
+    ev=REF['auditoria_v32']
+    st.table([{'Indicador':'Calor suministrado (kW)','BASE':ev['calor_suministrado_base_kW'],'MEJORADO V31':ev['calor_suministrado_mejorado_kW']},
+       {'Indicador':'Calor retirado (kW)','BASE':ev['calor_retirado_base_kW'],'MEJORADO V31':ev['calor_retirado_mejorado_kW']},
+       {'Indicador':'Residuo energético (kW)','BASE':ev['residuo_energia_base_kW'],'MEJORADO V31':ev['residuo_energia_mejorado_kW']}])
+    st.caption('R-1: error nominal R=1,00 0,000395841 kg/h; captura R=0,90 0,0000682412 kg/h; tolerancia 0,0036 kg/h. No son dos iteraciones de una misma corrida.')
     st.subheader('Comparación de proceso')
     st.table([{'Indicador':n,'BASE':b.get(k),'MEJORADO V31':m.get(k)} for n,k in [('Conversión TG (%)','X_TG_pct'),('Metanol fresco (kg/h)','metanol_fresco_kg_h'),('Metanol recuperado (kg/h)','metanol_recuperado_kg_h'),('FAME en producto (kg/h)','FAME_producto_kg_h'),('FAME generado en PFR (kg/h)','FAME_reactor_kg_h')]])
     c1,c2=st.columns(2)
@@ -98,11 +122,79 @@ elif view=='Resultados DWSIM':
         st.line_chart(REF['etapas'],x='numero',y='temperatura_C',x_label='Etapa',y_label='T (°C)')
         st.caption('DCOL-1: 12 etapas, alimentación en etapa 6, presión 1 bar, condensador total.')
 
+
+elif view=='Balance económico':
+    st.caption('03 / EVALUACIÓN ECONÓMICA PARCIAL')
+    st.title('Balance económico')
+    st.info('Los caudales nominales proceden de DWSIM V31 guardado. Solo se modifican hipótesis de precio y energía. No hay una nueva ejecución de DWSIM ni cálculo de VAN/TIR.')
+    c1,c2=st.columns([1,2],gap='large')
+    with c1:
+        st.subheader('Precios y supuestos')
+        precio1=st.number_input('Metanol escenario 1 (USD/kg)',min_value=.01,max_value=5.0,value=DEFAULT['precio_bajo_usd_kg'],step=.01)
+        precio2=st.number_input('Metanol escenario 2 (USD/kg)',min_value=.01,max_value=5.0,value=DEFAULT['precio_alto_usd_kg'],step=.01)
+        tarifa=st.number_input('Electricidad (USD/kWh)',min_value=.001,max_value=3.,value=DEFAULT['tarifa_usd_kWh'],step=.000001,format='%.8f')
+        cop=st.number_input('COP refrigeración',min_value=1.,max_value=12.,value=DEFAULT['cop'],step=.5)
+        eff=st.number_input('Eficiencia calefacción',min_value=.25,max_value=1.,value=DEFAULT['eficiencia_calefaccion'],step=.05)
+        horas=st.number_input('Horas anuales de operación',min_value=0.,max_value=8760.,value=float(DEFAULT['horas_anuales']),step=100.)
+    try:
+        ec=evaluar({'precio_bajo_usd_kg':precio1,'precio_alto_usd_kg':precio2,'tarifa_usd_kWh':tarifa,'cop':cop,'eficiencia_calefaccion':eff,'horas_anuales':horas})
+    except ValueError as exc:
+        st.error(str(exc));st.stop()
+    with c2:
+        a,b=ec['escenarios']
+        x=ec['variables']
+        m=st.columns(2)
+        m[0].metric('Ahorro parcial escenario 1',f"{a['ahorro_parcial_usd_h']:.3f} USD/h")
+        m[1].metric('Ahorro parcial escenario 2',f"{b['ahorro_parcial_usd_h']:.3f} USD/h")
+        m=st.columns(2)
+        m[0].metric('Electricidad incremental',f"{x['potencia_electrica_incremental_kW']:.3f} kW")
+        m[1].metric('Proyección anual, escenario 1',f"{a['ahorro_parcial_usd_anio']:,.0f} USD/año")
+        st.subheader('Comparación por escenario')
+        st.dataframe([{'Escenario':row['nombre'],'Precio (USD/kg)':row['precio_metanol_usd_kg'],'MeOH BASE (USD/h)':row['coste_metanol_base_usd_h'],'MeOH MEJORADO (USD/h)':row['coste_metanol_mejorado_usd_h'],'Electricidad (USD/h)':row['coste_electricidad_incremental_usd_h'],'Ahorro parcial (USD/h)':row['ahorro_parcial_usd_h'],'Proyección (USD/año)':row['ahorro_parcial_usd_anio']} for row in ec['escenarios']],hide_index=True,use_container_width=True)
+        st.caption(f"Metanol fresco evitado: {x['metanol_evitable_kg_h']:.4f} kg/h; umbral de precio: {x['precio_equilibrio_metanol_usd_kg']:.4f} USD/kg.")
+        export=io.StringIO();w=csv.writer(export,delimiter=';')
+        w.writerow(['Escenario','USD/kg','Ahorro parcial USD/h','Proyección USD/año'])
+        for row in ec['escenarios']:w.writerow([row['nombre'],row['precio_metanol_usd_kg'],row['ahorro_parcial_usd_h'],row['ahorro_parcial_usd_anio']])
+        st.download_button('Descargar balance económico CSV',export.getvalue().encode('utf-8-sig'),file_name='BioSim_V32_Economia.csv',mime='text/csv')
+    st.latex(r'A_{parcial} = (\dot m_{MeOH,base} - \dot m_{MeOH,mej})P_{MeOH} - P_{elec} C_{kWh}')
+    st.warning('No es utilidad neta, VAN o evaluación de rentabilidad. No incluye CAPEX, certificación de biodiésel, mantenimiento, mano de obra ni venta de subproductos.')
+    st.caption('Fuentes de supuestos: Excel V32, hoja Economía; precios de referencia Methanex y tarifa Perú Osinergmin descritos en el artículo V32.')
+
+elif view=='Bibliografía y matrices':
+    st.caption('04 / FUENTES DEL GRUPO 02')
+    st.title('Bibliografía y matrices')
+    data=json.loads((ROOT/'data'/'bibliografia_y_matrices_v32.json').read_text('utf-8'))
+    m=st.columns(3)
+    m[0].metric('Referencias del artículo',len(data['referencias_completas']))
+    m[1].metric('Artículos en matriz',len(data['bibliografia']))
+    m[2].metric('Correcciones documentadas',len(data['correcciones']))
+    st.subheader('Matriz bibliográfica')
+    q=st.text_input('Filtrar artículos (autor, tema, año o DOI)',value='')
+    filtered=[e for e in data['bibliografia'] if q.lower().strip() in str(e).lower()]
+    st.dataframe(filtered,hide_index=True,use_container_width=True)
+    st.download_button('Descargar matriz bibliográfica CSV',(ROOT/'data'/'matriz_bibliografica_v32.csv').read_bytes(),'matriz_bibliografica_v32.csv','text/csv')
+    st.subheader('Trazabilidad bibliográfica → modelo')
+    st.dataframe([{'Referencia':e['Autores']+' ('+str(e['Año'])+')','Modelo o dato':e['Ecuación o datos y unidades'],'Aplicación':e['Aplicación en Colab / artículo'],'Límite':e['Validez']} for e in data['bibliografia']],hide_index=True,use_container_width=True)
+    st.subheader('Matriz de 14 correcciones')
+    st.caption('V32 diferencia Comprobado, Documentado y Pendiente (7/6/1), según el dictamen del profesor.')
+    st.dataframe(data['correcciones'],hide_index=True,use_container_width=True)
+    st.download_button('Descargar matriz de correcciones CSV',(ROOT/'data'/'matriz_14_correcciones_v32.csv').read_bytes(),'matriz_14_correcciones_v32.csv','text/csv')
+    with st.expander('Referencias completas del artículo V32 (29)'):
+        for r in data['referencias_completas']:
+            st.write('['+str(r['numero'])+'] '+r['referencia'])
+        st.download_button('Descargar referencias CSV',(ROOT/'data'/'referencias_completas_v32.csv').read_bytes(),'referencias_v31.csv','text/csv')
+    st.caption(data['alcance'])
+    st.subheader('Documentos de la entrega V32')
+    for name,label,mime in [('articulo_v32.pdf','Artículo científico (PDF)','application/pdf'),('matriz_v32.pdf','Matriz de correcciones (PDF)','application/pdf'),('verificacion_v32.pdf','Informe de verificación (PDF)','application/pdf'),('resultados_v32.xlsx','Resultados V32 (Excel)','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),('colab_v32.ipynb','Colab V32 (ipynb)','application/x-ipynb+json')]:
+        st.download_button(label,(ROOT/'documentos'/name).read_bytes(),name,mime=mime)
+    st.caption('El Colab requiere el ZIP suplementario con sus DWXMZ para auditoría completa; no está embebido en esta página pública.')
+
+
 elif view=='Código Python':
     st.caption('03 / FUENTE ABIERTA')
     st.title('Código Python del motor de cálculo')
     st.write('Puedes inspeccionar, copiar o descargar el modelo científico y el servidor que da servicio a la página local.')
-    file=st.selectbox('Archivo',['core/pfr.py','app.py'])
+    file=st.selectbox('Archivo',['core/pfr.py','core/economia.py','app.py'])
     content=(ROOT/file).read_text(encoding='utf-8')
     st.download_button('Descargar archivo .py',content,file_name=Path(file).name,mime='text/x-python')
     st.code(content,language='python')

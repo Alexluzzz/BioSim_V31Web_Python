@@ -1,4 +1,4 @@
-"""Servidor web gratuito y local de BioSim V31 (solo biblioteca estandar).
+"""Servidor web gratuito y local de BioSim V32 (solo biblioteca estandar).
 
 Abrir con `python app.py` y visitar http://127.0.0.1:8765.
 El modelo cinetico se ejecuta en Python al invocar /api/simular.
@@ -17,6 +17,7 @@ import threading
 import webbrowser
 
 from core.pfr import Entradas, simular
+from core.economia import evaluar
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
@@ -28,12 +29,20 @@ FILES = {
     "/favicon.svg": (WEB / "favicon.svg", "image/svg+xml"),
     "/datos/perfil_DCOL1_V31.csv": (DATA / "perfil_DCOL1_V31.csv", "text/csv; charset=utf-8"),
     "/datos/barrido_reflujo.csv": (DATA / "barrido_reflujo.csv", "text/csv; charset=utf-8"),
+    "/datos/matriz_bibliografica_v32.csv": (DATA / "matriz_bibliografica_v32.csv", "text/csv; charset=utf-8"),
+    "/datos/matriz_14_correcciones_v32.csv": (DATA / "matriz_14_correcciones_v32.csv", "text/csv; charset=utf-8"),
+    "/datos/referencias_completas_v32.csv": (DATA / "referencias_completas_v32.csv", "text/csv; charset=utf-8"),
+    "/documentos/articulo_v32.pdf": (ROOT / "documentos" / "articulo_v32.pdf", "application/pdf"),
+    "/documentos/matriz_v32.pdf": (ROOT / "documentos" / "matriz_v32.pdf", "application/pdf"),
+    "/documentos/verificacion_v32.pdf": (ROOT / "documentos" / "verificacion_v32.pdf", "application/pdf"),
+    "/documentos/resultados_v32.xlsx": (ROOT / "documentos" / "resultados_v32.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
+    "/documentos/colab_v32.ipynb": (ROOT / "documentos" / "colab_v32.ipynb", "application/x-ipynb+json"),
 }
-SOURCE = {"modelo": (ROOT / "core" / "pfr.py"), "servidor": ROOT / "app.py"}
+SOURCE = {"modelo": (ROOT / "core" / "pfr.py"), "servidor": ROOT / "app.py", "economia": ROOT / "core" / "economia.py"}
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "BioSimV31/1.0"
+    server_version = "BioSimV32/1.0"
 
     def _respond(self, data: bytes, content_type: str, status=200, *, download_name=None):
         self.send_response(status)
@@ -44,7 +53,11 @@ class Handler(BaseHTTPRequestHandler):
         if download_name:
             self.send_header("Content-Disposition",f'attachment; filename="{download_name}"')
         self.end_headers()
-        self.wfile.write(data)
+        try:
+            self.wfile.write(data)
+        except (BrokenPipeError, ConnectionResetError):
+            # El visitante pudo cancelar una descarga. No es un fallo del motor.
+            return
 
     def _json(self,data,status=200):
         self._respond(json.dumps(data,ensure_ascii=False,allow_nan=False).encode("utf-8"),"application/json; charset=utf-8",status)
@@ -52,9 +65,15 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path=self.path.split('?',1)[0]
         if path=="/api/health":
-            return self._json({"ok":True,"motor":"Python","version":"V31","DWSIM_en_linea":False})
+            return self._json({"ok":True,"motor":"Python","version":"V32","DWSIM_en_linea":False})
+        if path=="/api/bibliografia":
+            return self._respond((DATA/"bibliografia_y_matrices_v32.json").read_bytes(),"application/json; charset=utf-8")
+        if path=="/api/economia/configuracion":
+            return self._respond((DATA/"economia_v32.json").read_bytes(),"application/json; charset=utf-8")
+        if path=="/api/equipo":
+            return self._respond((DATA/"equipo_v32.json").read_bytes(),"application/json; charset=utf-8")
         if path=="/api/referencias":
-            return self._respond((DATA/"referencias_dwsim_v31.json").read_bytes(),"application/json; charset=utf-8")
+            return self._respond((DATA/"referencias_dwsim_v32.json").read_bytes(),"application/json; charset=utf-8")
         if path in FILES:
             path_file,content_type=FILES[path]
             if not path_file.is_file():
@@ -74,14 +93,14 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path=self.path.split('?',1)[0]
-        if path!="/api/simular":
+        if path not in ("/api/simular","/api/economia"):
             return self._json({"error":"Ruta no disponible"},404)
         try:
             length=int(self.headers.get("Content-Length",0))
             if length<=0 or length>16384:
                 return self._json({"error":"Solicitud vacia o demasiado grande"},400)
             request=json.loads(self.rfile.read(length).decode('utf-8'))
-            result=simular(Entradas.from_dict(request))
+            result=evaluar(request) if path=="/api/economia" else simular(Entradas.from_dict(request))
             return self._json(result)
         except (ValueError,TypeError,ArithmeticError,OverflowError) as ex:
             return self._json({"error":str(ex)},422)
@@ -95,14 +114,14 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main(argv=None):
-    parser=argparse.ArgumentParser(description="BioSim V31 - servidor Python local")
+    parser=argparse.ArgumentParser(description="BioSim V32 - servidor Python local")
     parser.add_argument("--port",type=int,default=int(os.environ.get("PORT",8765)))
     parser.add_argument("--host",default="127.0.0.1")
     parser.add_argument("--sin-navegador",action="store_true")
     args=parser.parse_args(argv)
     server=ThreadingHTTPServer((args.host,args.port),Handler)
     url=f"http://127.0.0.1:{server.server_address[1]}"
-    print(f"BioSim V31 en {url}")
+    print(f"BioSim V32 en {url}")
     print("El servidor calcula con Python; DWSIM se muestra solo como referencia.")
     print("Presiona Ctrl+C para detenerlo.")
     if not args.sin_navegador and args.host in ('127.0.0.1','localhost'):

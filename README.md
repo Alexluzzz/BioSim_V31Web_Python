@@ -1,102 +1,64 @@
-# BioSim V31 · Página web interactiva de biodiésel
+# BioSim V32 — Grupo 02 / UNAC
 
-**Grupo 02 · Facultad de Ingeniería Química · UNAC**
+Aplicación web gratuita con Python estándar, interfaz propia HTML/CSS/JS y soporte alternativo Streamlit. **Versión del portal V32; los datos nominales DWSIM provienen de estados V31 guardados y auditados en V32**.
 
-Esta entrega contiene una **página web científica que ejecuta realmente el modelo cinético en Python**. Permite modificar las alimentaciones de trioleína y metanol, la temperatura, la presión y las dimensiones del reactor de flujo pistón (PFR), y presenta conversión, producción teórica de FAME, perfil axial y balance de materia. También muestra indicadores guardados de las simulaciones BASE y MEJORADO V31 en DWSIM, junto con el barrido de reflujo y el perfil térmico de DCOL-1.
+## Portada
 
-**No ejecuta DWSIM dentro del navegador**. La pestaña *Resultados DWSIM* contiene datos de archivos nativos `.dwxmz` y capturas aportados por el grupo. Cambiar entradas solo recalcula el **PFR ideal en Python**, no el tren de separación.
+- Gilmar Alexis Avila Bejarano
+- Flavia Valeri Pineda Castro
+- Eferson Vidal Yauri Altamirano
+- Asesor del artículo científico: **Dr. Raymundo Máximo del Carmen Carranza Noriega** (nombre proporcionado por el grupo).
 
-## 1. Ejecutar la página en Windows (gratis; sin instalar librerías)
+## Cambios respecto a BioSim V31.3
 
-1. Descomprime el ZIP completo en una carpeta, por ejemplo `Escritorio/BioSim_V31_Web_Python`.
-2. Haz **doble clic** sobre `INICIAR_EN_WINDOWS.bat`. Si prefieres VS Code, abre esa carpeta y ejecuta `python app.py` en su terminal.
-3. La página abrirá automáticamente en Chrome o tu navegador predeterminado; también puedes entrar a **http://127.0.0.1:8765**.
-4. En **Reactor PFR**, cambia el caudal de trioleína y el de metanol en kg/h, la temperatura, el diámetro interno y la longitud. Pulsa **Ejecutar simulación Python**. Los resultados también se actualizan después de cambiar los campos.
-5. Revisa el perfil de conversión, el FAME teórico producido y el balance de materia. Usa **Descargar CSV** para guardar el perfil.
-6. En **Resultados DWSIM**, consulta los dos estados nativos y los cuatro puntos de reflujo. Son referencias de simulaciones anteriores, **no una corrida nueva**.
-7. En **Código Python**, haz clic en *Abrir código Python* para visualizarlo en una pestaña y en *Descargar .py* para obtener el archivo de origen.
-8. Para detener el servidor, regresa a la terminal y pulsa **Ctrl + C** (o cierra la ventana de comandos iniciada por el `.bat`).
+- Tarifa de electricidad **S/ 0,2740 / 3,472 S/USD = 0,0789170506912 USD/kWh**.
+- Energía incremental equivalente **24,3625879307 kW**; costo eléctrico **1,9226235867 USD/h**.
+- Ahorros parciales con precios 0,58 y 0,68 USD/kg: **10,3684464133** y **12,4875964133 USD/h**. No son ganancias netas.
+- Cargas BASE/MEJORADO para auditar energía: 2,302605/20,573661 kW calor suministrado, 3,394261/21,665657 kW calor retirado, residuos energéticos −2,52e−7/+2,38e−7 kW.
+- Errores de R-1 separados por corrida: **R=1,00: 0,000395841 kg/h** (nativo) y **R=0,90: 0,0000682412 kg/h** (captura); no son iteraciones sucesivas.
+- Matriz de 14 correcciones versión V32: **7 Comprobado, 6 Documentado, 1 Pendiente**. No atribuye a estas pruebas validación experimental íntegra.
+- Parámetros NRTL2 identificados bibliográficamente en Albuquerque (2019), tesis UFPE, Tabla 4.12, página impresa 130.
+- Descargas académicas: artículo V32, matriz V32, Excel V32, informe de verificación y notebook ejecutado V32. El suplemento con DWXMZ se entrega por separado.
 
-**IMPORTANTE**: no abras `web/index.html` con doble clic, porque la página necesita el servidor Python para calcular. Usa el `.bat` o `python app.py`.
+## Abrir en cualquier laptop Windows
 
-La instalación de Python 3.14 y Git que ya realizaste es suficiente. Este servidor utiliza únicamente la biblioteca estándar de Python.
+1. Extraer TODO el ZIP, manteniendo la estructura de carpetas.
+2. Instalar gratuitamente **Python 3.10 o superior** en caso de no tenerlo (https://www.python.org/downloads/). No se necesita instalar paquetes Python de terceros para la interfaz HTML.
+3. Hacer doble clic en **INICIAR_EN_WINDOWS.bat**.
+4. Se abrirá el navegador local con un puerto libre. Cerrar la consola o presionar Ctrl+C para apagar el servidor.
 
-Si `8765` está ocupado, desde la terminal de VS Code utiliza:
+Alternativa en VS Code o consola: `python app.py` (http://127.0.0.1:8765). Para otro puerto: `python app.py --port 8766`.
 
-```powershell
-python app.py --port 8766
-```
+La aplicación web publicada en Render se abre sin instalar Python. **El archivo BAT no es un EXE autónomo**: requiere intérprete Python en la computadora. La página pública no ejecuta DWSIM y no acepta código arbitrario del navegador.
 
-Y abre `http://127.0.0.1:8766`.
+## Actualizar un repositorio GitHub existente sin cambiar su dirección
 
-## 2. Ejecutar pruebas
+1. Hacer una copia de respaldo de `BioSim_V31_Web_Python` local.
+2. Descomprimir este ZIP, copiar **su contenido interno** a la carpeta raíz del repositorio existente. Reemplazar archivos. Conservar intacta la carpeta oculta `.git`.
+3. En VS Code > Source Control, revisar cambios, hacer `Commit` y `Sync Changes`/`Push`.
+4. Render debe desplegar desde el nuevo commit (autodespliegue), o usar Manual Deploy > Deploy latest commit.
+5. Abrir el mismo enlace de Render y confirmar que aparezca **BioSim V32** y el asesor completo; probar `/api/health` y la sección de economía.
 
-En la terminal, desde la carpeta del proyecto:
+Si el repositorio conservaba archivos antiguos V31 como `data/economia_v31.json`, `data/matriz_14_correcciones_v31.csv` o `data/bibliografia_y_matrices_v31.json`, pueden borrarse tras comprobar que la versión V32 funciona. La copia de nuevos archivos no eliminará los antiguos por sí sola, pero el código de esta versión ya solo utiliza las rutas V32.
 
-```powershell
-python -m unittest discover -s tests -v
-```
+## Publicar un repositorio nuevo en Render (alternativa)
 
-Incluimos diez pruebas automatizadas que verifican el punto nominal V31, el método RK45, el balance de masa, temperatura, cambios de dimensiones, límites físicos y diferenciación de datos DWSIM. También se probó la API HTTP con cambios de temperatura y alimentaciones.
+- Runtime: Python
+- Build: `python -m compileall -q app.py core`
+- Start: `python app.py --host 0.0.0.0 --sin-navegador`
+- Plan Free, sujeto a disponibilidad y limitaciones actuales del proveedor.
 
-## 3. Versión Streamlit para Codex o publicación gratuita
+## Metodología y límites
 
-Si prefieres que Codex trabaje con Streamlit (como ya venías haciendo), incluye la carpeta del proyecto en tu carpeta de VS Code. El archivo alternativo `streamlit_app.py` usa el **mismo motor Python `core/pfr.py`** y permite publicación en Streamlit Community Cloud.
+- El PFR se resuelve como modelo ideal con `core/pfr.py` y RK45; no recalcula el diagrama completo de DWSIM.
+- Los datos DWSIM provienen de archivos BASE y MEJORADO **V31**; V32 corresponde a la auditoría documental/científica.
+- La evaluación económica calcula escenarios de ahorro **parcial** con cargas nativas V31 auditadas en V32. Excluye CAPEX, VAN, TIR, certificación del biodiésel, operaciones comerciales y medición industrial real.
+- La matriz conserva estados Comprobado/Documentado/Pendiente según dictamen.
+- Datos experimentales LLE/VLE disponibles son parciales; la concordancia de modelos no constituye validación experimental integral.
+- El Colab V32 descargable requiere su ZIP reproducible con datos nativos para ejecutar su auditoría completa; este ZIP web no contiene DWXMZ.
 
-Ejecución local de Streamlit (la instalación es gratuita):
+## Ejecutar pruebas
 
-```powershell
-python -m pip install -r requirements.txt
-python -m streamlit run streamlit_app.py
-```
+Desde la raíz, con Python 3.10+: `python -m unittest discover -s tests -v`.
 
-En un repositorio GitHub que incluya estos archivos, en Streamlit Community Cloud selecciona `streamlit_app.py`. **Esta entrega no está publicada en Internet y no tiene un enlace público**. Debes publicarla desde tu cuenta de GitHub/Streamlit si el profesor pide un enlace accesible externamente.
-
-**Nota de comprobación:** la aplicación web `app.py` se probó en este entorno mediante servidor HTTP y navegador renderizado; el script alternativo `streamlit_app.py` superó comprobación de sintaxis, pero no se ejecutó aquí por no estar instalada la biblioteca `streamlit` en el entorno de generación.
-
-## 4. Composición de los datos
-
-- Caso BASE V31: conversión TG 83,105055 %, metanol fresco 32,5683 kg/h, FAME en producto 81,550134 kg/h.
-- Caso MEJORADO V31: conversión TG 83,106550 %, metanol fresco 11,3768 kg/h, reciclado 21,193744 kg/h, FAME en producto 83,425906 kg/h.
-- DCOL-1: reflujo nominal 1,00, 12 etapas, alimentación en etapa 6, condensador 13,0263 kW y rehervidor 18,2713 kW (magnitudes), recuperación nominal de MeOH 90 %.
-- Cálculo Python en condiciones nominales del mejorado V31: **83,207967 %**, distinto de la conversión DWSIM porque son implementaciones y supuestos distintos.
-- Los datos experimentales del estudio de cinética provienen de Encinar et al. (2022), *Catalysts*, 12(2), 146, DOI: https://doi.org/10.3390/catal12020146.
-
-## 5. Hipótesis y advertencias científicas
-
-La reacción es trioleína + 3 metanol → 3 oleato de metilo + glicerol.
-
-Se utiliza una cinética ideal `r = k1(T) C_KOH C_TG C_MeOH` con concentración efectiva de catalizador fija, reactor isotérmico, caudal volumétrico constante y ausencia de resistencias de transferencia de masa. El caudal se estima con una densidad aparente constante, inicialmente calibrada con el caudal volumétrico nominal V31. Al cambiar la relación metanol/trioleína **no se recalculan densidad, NRTL ni equilibrio de fases**. El modelo es educativo, no de diseño industrial certificado.
-
-El volumen se determina con el diámetro interior y la longitud de un cilindro `V = πD²L/4`; el tiempo espacial es `τ = V/Q`. Aumentar caudal puede reducir el tiempo espacial. El parámetro de presión se almacena para documentar condiciones, pero **no afecta** la conversión en este modelo cinético ideal.
-
-Las composiciones de DWSIM guardadas corresponden a la separación con NRTL en la configuración V31; la página no recalcula esas operaciones al cambiar entradas. El FAME teórico de Python **no equivale** al FAME recuperado en producto orgánico DWSIM.
-
-La comparación con DWSIM no constituye validación experimental integral. No exponer los archivos `.dwxmz` en un repositorio público sin la autorización del equipo.
-
-## 6. Estructura de archivos
-
-```text
-BioSim_V31_Web_Python/
-├── INICIAR_EN_WINDOWS.bat     ← doble clic para ejecutar
-├── app.py                    ← servidor HTTP local con API Python
-├── streamlit_app.py          ← alternativa Streamlit/Cloud
-├── core/pfr.py               ← cinética, RK45 y balances
-├── web/index.html            ← interfaz visual
-├── web/style.css             ← diseño blanco, negro y grises
-├── web/main.js               ← interactividad y gráficas Canvas
-├── data/referencias_dwsim_v31.json
-├── data/perfil_DCOL1_V31.csv
-├── data/barrido_reflujo.csv
-├── evidencias/*.dwxmz        ← originales de DWSIM; no se recalculan
-├── tests/test_modelo.py
-└── docs/                     ← capturas y guía
-```
-
-### Cómo aprovecharlo en Codex
-
-Copia la carpeta de BioSim dentro de tu espacio `BioSim_V31_Proyecto` o ábrela como carpeta independiente. Dile a Codex: *«Lee `core/pfr.py` y `data/referencias_dwsim_v31.json`. Quiero incorporar el motor Python y la comparación nativa a mi aplicación Streamlit existente, conservando los valores guardados y sin sobrescribir los archivos DWXMZ originales. Ejecuta `python -m unittest discover -s tests -v` antes de integrar los cambios»*.
-
----
-
-La página se entrega como aplicación local funcional y material de código fuente para revisión académica. No se afirma que un hosting público o un motor DWSIM en línea ya hayan sido implementados.
+**Estructura**: `app.py` servidor API, `web/` interfaz, `core/pfr.py` y `core/economia.py` cálculos, `data/` información nominal y matrices, `documentos/` archivos V32 públicos, `tests/` auditorías.

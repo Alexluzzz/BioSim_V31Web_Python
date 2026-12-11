@@ -1,0 +1,11 @@
+BioSim V32 - Grupo 02 UNAC
+Asesor del articulo cientifico: Dr. Raymundo Maximo del Carmen Carranza Noriega.
+
+Modo en linea: abrir el enlace publico que el grupo facilite tras actualizar su Render.
+Modo Windows local: descomprimir el ZIP; con Python 3.10 o superior instalado, doble clic en INICIAR_EN_WINDOWS.bat.
+El BAT NO es un .exe autonomo; abre el servidor Python local y el navegador.
+
+Pruebas: calcular PFR a 55 C (conversion Python ~83,2080 %), abrir Resultados DWSIM (estados guardados V31 auditados V32), Balance economico (ahorro parcial 10,368446 y 12,487596 USD/h), Matrices (7 Comprobado, 6 Documentado, 1 Pendiente), y descargar documentos.
+
+El enlace web publica la interfaz y el backend Python; no reejecuta DWSIM.
+Para reproduccion completa del notebook Colab entregar ademas el paquete cientifico de V32 con DWXMZ y scripts.

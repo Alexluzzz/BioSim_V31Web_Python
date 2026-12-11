@@ -1,6 +1,12 @@
-.venv/
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
 .pytest_cache/
-.vscode/
 .DS_Store
+Thumbs.db
+*.zip
+*.dwxmz
+.git/

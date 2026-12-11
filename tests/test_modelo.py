@@ -51,12 +51,14 @@ class PruebasReactor(unittest.TestCase):
         self.assertTrue(any('subestequiometrico' in a for a in d['avisos']))
 
     def test_no_dwsim_en_linea(self):
-        d=json.loads((ROOT/'data/referencias_dwsim_v31.json').read_text(encoding='utf-8'))
+        d=json.loads((ROOT/'data/referencias_dwsim_v32.json').read_text(encoding='utf-8'))
         self.assertAlmostEqual(d['base']['X_TG_pct'],83.10505518671399)
         self.assertAlmostEqual(d['mejorado']['X_TG_pct'],83.10655023185487)
         self.assertEqual(len(d['etapas']),12)
         self.assertEqual(len(d['barrido']),4)
-        self.assertIn('no recalculo DWSIM',d['estado'])
+        self.assertAlmostEqual(d['auditoria_v32']['error_masico_R1_reflujo_1_00_kg_h'],0.000395841)
+        self.assertAlmostEqual(d['auditoria_v32']['error_masico_R1_reflujo_0_90_kg_h'],0.0000682412)
+        self.assertIn('NO se recalcula DWSIM',d['estado'])
 
     def test_entrada_invalida(self):
         for kw in [{'diametro_mm':0},{'metanol_kg_h':-5},{'trioleina_kg_h':float('nan')},{'modelo':'fake'}]:
