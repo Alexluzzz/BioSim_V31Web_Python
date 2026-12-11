@@ -1,0 +1,5 @@
+﻿reflujo,condensador_kW_magnitud,rehervidor_kW_magnitud,DCOL_BP_error_externo,DCOL_convergio,R1_convergio_reportado,reciclo_corriente14_kg_h,fuente,nota,diferencia_13_14_kg_h
+0.80,11.723632566413931,16.96870655683142,"1,50277972865123E-13",si,si,21.193744344346417,MEJORADO V31-Reflujo 0.8-Convergido.dwxmz,Estado DWXMZ guardado; BP error de captura histórica,0.0
+0.90,12.374750092290173,17.619858647988444,"1,10706384669359E-13",si,si,21.19357702474412,MEJORADO V31-Reflujo 0.9-Convergido.dwxmz,Estado DWXMZ guardado; BP error de captura histórica,0.00016731960229776632
+1.00,13.026258407300027,18.271318782631067,"6,28364521086168E-14",si,si,21.193744344346417,MEJORADO_V31_Convergido.dwxmz,Estado DWXMZ guardado; BP error de captura histórica,0.0
+1.10,13.677571327665047,18.922619129911325,"3,65384902340138E-14",si,si,21.193744344346417,MEJORADO V31-Reflujo 1.1-Convergido.dwxmz,Estado DWXMZ guardado; BP error de captura histórica,0.0

@@ -1,0 +1,28 @@
+test_bad_inputs (test_economia_bibliografia.TestEconomic.test_bad_inputs) ... ok
+test_cop_and_efficiency_increase_power_as_expected (test_economia_bibliografia.TestEconomic.test_cop_and_efficiency_increase_power_as_expected) ... ok
+test_custom_prices_are_scenarios (test_economia_bibliografia.TestEconomic.test_custom_prices_are_scenarios) ... ok
+test_matices_are_based_on_source_files (test_economia_bibliografia.TestEconomic.test_matices_are_based_on_source_files) ... ok
+test_nominal_matches_excel (test_economia_bibliografia.TestEconomic.test_nominal_matches_excel) ... ok
+test_analitica_vs_rk45 (test_modelo.PruebasReactor.test_analitica_vs_rk45) ... ok
+test_balance_masa (test_modelo.PruebasReactor.test_balance_masa) ... ok
+test_dimensiones_cambian_conversion (test_modelo.PruebasReactor.test_dimensiones_cambian_conversion) ... ok
+test_entrada_invalida (test_modelo.PruebasReactor.test_entrada_invalida) ... ok
+test_meoh_subestequiometrico (test_modelo.PruebasReactor.test_meoh_subestequiometrico) ... ok
+test_no_dwsim_en_linea (test_modelo.PruebasReactor.test_no_dwsim_en_linea) ... ok
+test_nominal_v31 (test_modelo.PruebasReactor.test_nominal_v31) ... ok
+test_solucion_theta_igual_tres (test_modelo.PruebasReactor.test_solucion_theta_igual_tres) ... ok
+test_tabla_solo_55 (test_modelo.PruebasReactor.test_tabla_solo_55) ... ok
+test_temperatura_sube_conversion (test_modelo.PruebasReactor.test_temperatura_sube_conversion) ... ok
+test_matriz_y_referencias (test_obs7_documental.TestObs7Documental.test_matriz_y_referencias) ... ok
+test_bat_local (test_portada_equipo.TestPortada.test_bat_local) ... ok
+test_equipo_del_articulo (test_portada_equipo.TestPortada.test_equipo_del_articulo) ... ok
+test_portada_y_modulos (test_portada_equipo.TestPortada.test_portada_y_modulos) ... ok
+test_documentos_publicos_coinciden (test_v32_integracion.TestIntegracionV32.test_documentos_publicos_coinciden) ... ok
+test_fuentes_economicas_sin_redondeos_prematuros (test_v32_integracion.TestIntegracionV32.test_fuentes_economicas_sin_redondeos_prematuros) ... ok
+test_matriz_v32_no_todos_verificados (test_v32_integracion.TestIntegracionV32.test_matriz_v32_no_todos_verificados) ... ok
+test_pagina_no_pretende_ejecutar_dwsim (test_v32_integracion.TestIntegracionV32.test_pagina_no_pretende_ejecutar_dwsim) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.012s
+
+OK

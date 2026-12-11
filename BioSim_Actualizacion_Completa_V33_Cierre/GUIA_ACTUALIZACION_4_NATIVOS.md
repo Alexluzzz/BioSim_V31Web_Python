@@ -1,0 +1,1 @@
+Actualizar GitHub y Render con este ZIP sin borrar .git. Se actualizan los cuatro reflujos, matriz y descargas. El PDF del artículo y el anexo previo son históricos; consultar el nuevo CSV de auditoría. La reejecución DWSIM sigue pendiente.

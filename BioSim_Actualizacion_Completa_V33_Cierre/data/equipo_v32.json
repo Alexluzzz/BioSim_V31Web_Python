@@ -1,0 +1,24 @@
+{
+  "proyecto": "BioSim V32",
+  "articulo": "Simulación de la transesterificación de trioleína como modelo del aceite de soya con recuperación de metanol: comparación de materia y energía",
+  "universidad": "Universidad Nacional del Callao",
+  "facultad": "Facultad de Ingeniería Química",
+  "curso": "Modelamiento y Simulación de Procesos",
+  "periodo": "2026-II",
+  "grupo": "Grupo 02",
+  "autores": [
+    "Gilmar Alexis Avila Bejarano",
+    "Flavia Valery Pineda Castro",
+    "Eferson Vidal Yauri Altamirano"
+  ],
+  "asesor": "Dr. Raymundo Máximo del Carmen Carranza Noriega",
+  "cargo_asesor": "Asesor del artículo científico",
+  "nota_asesor": "Nombre completo proporcionado por el grupo para la portada del programa.",
+  "asesor_nombre_oficial": "CARRANZA NORIEGA RAYMUNDO MAXIMO DEL CARMEN",
+  "orcid_asesor": "0000-0002-6231-3104",
+  "orcid_autores": {
+    "Gilmar Alexis Avila Bejarano": "0009-0003-8260-9564",
+    "Flavia Valery Pineda Castro": "0009-0000-7863-2647",
+    "Eferson Vidal Yauri Altamirano": "0009-0007-8255-6721"
+  }
+}
