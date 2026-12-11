@@ -17,7 +17,7 @@ class TestIntegracionV32(unittest.TestCase):
     def test_matriz_v32_no_todos_verificados(self):
         d=json.loads((ROOT/'data/bibliografia_y_matrices_v32.json').read_text('utf-8'))
         self.assertEqual(d['version'],'V32')
-        self.assertEqual([x['Estado'] for x in d['correcciones']].count('Pendiente'),1)
+        self.assertEqual([x['Estado'] for x in d['correcciones']].count('Pendiente'),0)
         self.assertEqual(d['correcciones'][8]['N.º'],9)
         self.assertIn('instalación limpia',d['correcciones'][8]['Evidencia'])
     def test_pagina_no_pretende_ejecutar_dwsim(self):
@@ -26,7 +26,10 @@ class TestIntegracionV32(unittest.TestCase):
         self.assertIn('Dr. Raymundo Máximo del Carmen Carranza Noriega',h)
         self.assertIn('NO es una ejecución de DWSIM en línea',h)
         self.assertIn('energyAuditRows',h)
-        self.assertIn('href="/documentos/articulo_v32.pdf"',h)
+        self.assertIn('href="/documentos/Articulo_Biodiesel_Grupo02_V33.pdf"',h)
+        self.assertIn("Artículo final V33",h)
+        from app import FILES
+        self.assertEqual(FILES["/documentos/articulo_v32.pdf"], FILES["/documentos/Articulo_Biodiesel_Grupo02_V33.pdf"])
         self.assertIn('href="/datos/matriz_14_correcciones_v32.csv"',h)
         self.assertNotIn('«Verificado»',h)
     def test_documentos_publicos_coinciden(self):

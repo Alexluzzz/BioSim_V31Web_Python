@@ -20,5 +20,11 @@
     "Gilmar Alexis Avila Bejarano": "0009-0003-8260-9564",
     "Flavia Valery Pineda Castro": "0009-0000-7863-2647",
     "Eferson Vidal Yauri Altamirano": "0009-0007-8255-6721"
-  }
+  },
+  "contribuciones": {
+    "Gilmar Alexis Avila Bejarano": "Ejecución del caso base en DWSIM y desarrollo de la página web BioSim.",
+    "Flavia Valery Pineda Castro": "Ejecución del modelo matemático en Google Colab.",
+    "Eferson Vidal Yauri Altamirano": "Ejecución del caso mejorado en DWSIM."
+  },
+  "contribucion_asesor": "Dr. Raymundo Máximo del Carmen Carranza Noriega: asesoramiento y auditoría técnica del artículo mediante observaciones y correcciones."
 }

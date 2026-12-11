@@ -28,13 +28,17 @@ FILES = {
     "/assets/main.js": (WEB / "main.js", "text/javascript; charset=utf-8"),
     "/favicon.svg": (WEB / "favicon.svg", "image/svg+xml"),
     "/datos/perfil_DCOL1_V31.csv": (DATA / "perfil_DCOL1_V31.csv", "text/csv; charset=utf-8"),
+    "/datos/auditoria_4_reflujos_nativos_v32.csv": (DATA / "auditoria_4_reflujos_nativos_v32.csv", "text/csv; charset=utf-8"),
     "/datos/barrido_reflujo.csv": (DATA / "barrido_reflujo.csv", "text/csv; charset=utf-8"),
     "/datos/matriz_bibliografica_v32.csv": (DATA / "matriz_bibliografica_v32.csv", "text/csv; charset=utf-8"),
     "/datos/matriz_14_correcciones_v32.csv": (DATA / "matriz_14_correcciones_v32.csv", "text/csv; charset=utf-8"),
     "/datos/referencias_completas_v32.csv": (DATA / "referencias_completas_v32.csv", "text/csv; charset=utf-8"),
     "/documentos/articulo_v32.pdf": (ROOT / "documentos" / "articulo_v32.pdf", "application/pdf"),
+    "/documentos/Articulo_Biodiesel_Grupo02_V33.pdf": (ROOT / "documentos" / "articulo_v32.pdf", "application/pdf"),
     "/documentos/matriz_v32.pdf": (ROOT / "documentos" / "matriz_v32.pdf", "application/pdf"),
+    "/documentos/anexo_convergencia_v32.pdf": (ROOT / "documentos" / "anexo_convergencia_v32.pdf", "application/pdf"),
     "/documentos/verificacion_v32.pdf": (ROOT / "documentos" / "verificacion_v32.pdf", "application/pdf"),
+    "/documentos/evidencia_instalacion_v33.zip": (ROOT / "documentos" / "evidencia_instalacion_v33.zip", "application/zip"),
     "/documentos/resultados_v32.xlsx": (ROOT / "documentos" / "resultados_v32.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
     "/documentos/colab_v32.ipynb": (ROOT / "documentos" / "colab_v32.ipynb", "application/x-ipynb+json"),
 }
@@ -65,7 +69,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path=self.path.split('?',1)[0]
         if path=="/api/health":
-            return self._json({"ok":True,"motor":"Python","version":"V32","DWSIM_en_linea":False})
+            return self._json({"ok":True,"motor":"Python","version":"V32","articulo":"V33","DWSIM_en_linea":False})
         if path=="/api/bibliografia":
             return self._respond((DATA/"bibliografia_y_matrices_v32.json").read_bytes(),"application/json; charset=utf-8")
         if path=="/api/economia/configuracion":

@@ -125,8 +125,10 @@ function renderRef(d){
     ];
     $('energyAuditRows').innerHTML=parts.map(r=>tableRow(r[0],r[1],r[2],r[3])).join('');
     $('r1AuditFacts').innerHTML=[
+      ['R-1 histórico: R=0,80',a.error_masico_R1_reflujo_0_80_kg_h.toExponential(5).replace('.',',')+' kg/h'],
+      ['R-1 histórico: R=0,90',fmt(a.error_masico_R1_reflujo_0_90_kg_h,10)+' kg/h'],
       ['R-1 nominal: R=1,00',fmt(a.error_masico_R1_reflujo_1_00_kg_h,9)+' kg/h'],
-      ['R-1 captura: R=0,90',fmt(a.error_masico_R1_reflujo_0_90_kg_h,10)+' kg/h'],
+      ['R-1 histórico: R=1,10',a.error_masico_R1_reflujo_1_10_kg_h.toExponential(5).replace('.',',')+' kg/h'],
       ['Tolerancia de masa R-1',fmt(a.tolerancia_masica_R1_kg_h,4)+' kg/h']
     ].map(([k,v])=>`<div><span>${k}</span><strong>${v}</strong></div>`).join('');
   }

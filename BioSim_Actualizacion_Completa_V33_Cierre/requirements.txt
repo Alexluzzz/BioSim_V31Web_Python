@@ -1,3 +1,0 @@
-# Paquetes solo para la interfaz alternativa de Streamlit Community Cloud.
-# El servidor local `python app.py` no requiere pip ni paquetes adicionales.
-streamlit>=1.40,<2

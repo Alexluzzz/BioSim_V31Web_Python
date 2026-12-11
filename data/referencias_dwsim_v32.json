@@ -1,6 +1,6 @@
 {
   "version": "V31 nominal auditada en V32",
-  "fuente": "Archivos DWXMZ BASE y MEJORADO V31, auditados en Excel V32 y artículo verificado V32.",
+  "fuente": "Archivos DWXMZ BASE y cuatro estados MEJORADO V31, auditados por lectura XML.",
   "estado": "Estados DWSIM guardados nominales, NO se recalcula DWSIM desde el sitio BioSim V32.",
   "base": {
     "nombre": "BASE",
@@ -34,39 +34,43 @@
   "barrido": [
     {
       "reflujo": 0.8,
-      "condensador_kW": 11.7231,
-      "rehervidor_kW": 16.9683,
+      "condensador_kW": 11.723632566413931,
+      "rehervidor_kW": 16.96870655683142,
       "DCOL_convergio": true,
       "R1_convergencia_documentada": true,
-      "reciclo_kg_h": null,
-      "fuente": "captura DWSIM 10-12-2026 20:03 + captura de R-1 convergido del 11/12/2026"
+      "reciclo_kg_h": 21.193744344346417,
+      "fuente": "MEJORADO V31-Reflujo 0.8-Convergido.dwxmz",
+      "diferencia_13_14_kg_h": 0.0
     },
     {
       "reflujo": 0.9,
-      "condensador_kW": 12.3746,
-      "rehervidor_kW": 17.6197,
+      "condensador_kW": 12.374750092290173,
+      "rehervidor_kW": 17.619858647988444,
       "DCOL_convergio": true,
       "R1_convergencia_documentada": true,
-      "reciclo_kg_h": 21.1931,
-      "fuente": "capturas DWSIM 10-12-2026 19:59"
+      "reciclo_kg_h": 21.19357702474412,
+      "fuente": "MEJORADO V31-Reflujo 0.9-Convergido.dwxmz",
+      "diferencia_13_14_kg_h": 0.00016731960229776632
     },
     {
       "reflujo": 1.0,
-      "condensador_kW": 13.0263,
-      "rehervidor_kW": 18.2713,
+      "condensador_kW": 13.026258407300027,
+      "rehervidor_kW": 18.271318782631067,
       "DCOL_convergio": true,
       "R1_convergencia_documentada": true,
-      "reciclo_kg_h": 21.1937,
-      "fuente": "estado nominal y capturas DWSIM"
+      "reciclo_kg_h": 21.193744344346417,
+      "fuente": "MEJORADO_V31_Convergido.dwxmz",
+      "diferencia_13_14_kg_h": 0.0
     },
     {
       "reflujo": 1.1,
-      "condensador_kW": 13.677,
-      "rehervidor_kW": 18.9221,
+      "condensador_kW": 13.677571327665047,
+      "rehervidor_kW": 18.922619129911325,
       "DCOL_convergio": true,
       "R1_convergencia_documentada": true,
-      "reciclo_kg_h": null,
-      "fuente": "captura DWSIM 10-12-2026 20:04 + captura de R-1 convergido del 11/12/2026"
+      "reciclo_kg_h": 21.193744344346417,
+      "fuente": "MEJORADO V31-Reflujo 1.1-Convergido.dwxmz",
+      "diferencia_13_14_kg_h": 0.0
     }
   ],
   "etapas": [
@@ -195,7 +199,7 @@
     "La interfaz no ejecuta el motor DWSIM ni predice separacion con NRTL al cambiar entradas.",
     "El FAME calculado en Python es producto teorico del reactor; no equivale a FAME purificado.",
     "El ahorro de metanol fresco de 65.07 % corresponde al escenario nominal V31, no a un barrido de alimentaciones.",
-    "R-1 solo tiene evidencia especifica para reflujo 0.90 y 1.00."
+    "DCOL-1 y R-1 documentados en cuatro DWXMZ: R = 0,80; 0,90; 1,00 y 1,10. Lectura XML, no reejecución DWSIM."
   ],
   "auditoria_v32": {
     "residuo_masa_base_kg_h": -1.328e-05,
@@ -207,10 +211,12 @@
     "trabajo_bomba_mejorado_kW": 0.001066198072524201,
     "residuo_energia_base_kW": -2.518002206741699e-07,
     "residuo_energia_mejorado_kW": 2.381524999428564e-07,
+    "error_masico_R1_reflujo_0_80_kg_h": 3.63934e-23,
+    "error_masico_R1_reflujo_1_10_kg_h": 2.79883e-23,
     "error_masico_R1_reflujo_1_00_kg_h": 0.000395841,
     "error_masico_R1_reflujo_0_90_kg_h": 6.82412e-05,
     "tolerancia_masica_R1_kg_h": 0.0036,
-    "error_R1_fuente": "Error R=1,00 del archivo nativo; error R=0,90 de captura específica, no constituyen una serie temporal.",
+    "error_R1_fuente": "Valores de error históricos: capturas y archivo nominal previo; comparación de corrientes 13–14 de cuatro nativos en barrido.",
     "nrtl_fuente": "Albuquerque (2019), tesis doctoral UFPE, tabla 4.12, página impresa 130; NRTL2. El cotejo de parámetros no valida experimentalmente el LLE cuaternario.",
     "balance_fuente": "Resultados_Biodiesel_V32_Profesional.xlsx, Energía V32; entalpías, servicios, calor de reacción sin doble conteo."
   }

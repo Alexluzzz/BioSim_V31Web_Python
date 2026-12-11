@@ -36,8 +36,10 @@ st.sidebar.caption('Modelo cinético calculado con Python. Los datos DWSIM son e
 if view=='Portada':
     t=json.loads((ROOT/'data'/'equipo_v32.json').read_text(encoding='utf-8'))
     st.caption(f"{t['universidad'].upper()} / {t['facultad'].upper()}")
-    st.title('BioSim V32')
+    st.title('BioSim V32 · Artículo V33')
     st.subheader('Simulación y análisis de la producción de biodiésel')
+    st.markdown('[Datos y código en Zenodo · DOI 10.5281/zenodo.25106646](https://doi.org/10.5281/zenodo.25106646)')
+    st.caption('DOI reservado al cierre editorial; acceso sujeto a publicación del depósito.')
     st.write('Plataforma académica con un PFR calculado en Python y resultados DWSIM V31 guardados. Incluye evaluación económica parcial, referencias y matrices.')
     st.divider()
     a,b=st.columns([1.5,1])
@@ -112,14 +114,15 @@ elif view=='Resultados DWSIM':
     st.table([{'Indicador':'Calor suministrado (kW)','BASE':ev['calor_suministrado_base_kW'],'MEJORADO V31':ev['calor_suministrado_mejorado_kW']},
        {'Indicador':'Calor retirado (kW)','BASE':ev['calor_retirado_base_kW'],'MEJORADO V31':ev['calor_retirado_mejorado_kW']},
        {'Indicador':'Residuo energético (kW)','BASE':ev['residuo_energia_base_kW'],'MEJORADO V31':ev['residuo_energia_mejorado_kW']}])
-    st.caption('R-1: error nominal R=1,00 0,000395841 kg/h; captura R=0,90 0,0000682412 kg/h; tolerancia 0,0036 kg/h. No son dos iteraciones de una misma corrida.')
+    st.caption('R-1: capturas R=0,80: 3,63934e-23 kg/h; R=0,90: 0,0000682412 kg/h; R=1,10: 2,79883e-23 kg/h. R=1,00 (nativo): 0,000395841 kg/h. Tolerancia: 0,0036 kg/h. Son corridas distintas, no una historia iterativa.')
     st.subheader('Comparación de proceso')
     st.table([{'Indicador':n,'BASE':b.get(k),'MEJORADO V31':m.get(k)} for n,k in [('Conversión TG (%)','X_TG_pct'),('Metanol fresco (kg/h)','metanol_fresco_kg_h'),('Metanol recuperado (kg/h)','metanol_recuperado_kg_h'),('FAME en producto (kg/h)','FAME_producto_kg_h'),('FAME generado en PFR (kg/h)','FAME_reactor_kg_h')]])
     c1,c2=st.columns(2)
     with c1:
         st.subheader('Cargas de DCOL-1 frente al reflujo')
+        st.caption('Cuatro archivos DWXMZ disponibles y auditados por lectura XML. Las cifras de error histórico se conservan por separado; el recálculo nominal está documentado.')
         st.line_chart(REF['barrido'],x='reflujo',y=['condensador_kW','rehervidor_kW'])
-        st.caption('Magnitudes absolutas de kW. DCOL-1 y R-1: convergencia documentada para reflujos 0,80, 0,90, 1,00 y 1,10. DWXMZ individual incluido solo para R=1,00.')
+        st.caption('Magnitudes absolutas de kW. DCOL-1 y R-1: convergencia documentada para reflujos 0,80, 0,90, 1,00 y 1,10. Los cuatro DWXMZ están incluidos; cargas leídas del XML, no nueva corrida.')
     with c2:
         st.subheader('Temperatura por etapa')
         st.line_chart(REF['etapas'],x='numero',y='temperatura_C',x_label='Etapa',y_label='T (°C)')
@@ -161,7 +164,7 @@ elif view=='Balance económico':
         st.download_button('Descargar balance económico CSV',export.getvalue().encode('utf-8-sig'),file_name='BioSim_V32_Economia.csv',mime='text/csv')
     st.latex(r'A_{parcial} = (\dot m_{MeOH,base} - \dot m_{MeOH,mej})P_{MeOH} - P_{elec} C_{kWh}')
     st.warning('No es utilidad neta, VAN o evaluación de rentabilidad. No incluye CAPEX, certificación de biodiésel, mantenimiento, mano de obra ni venta de subproductos.')
-    st.caption('Fuentes de supuestos: Excel V32, hoja Economía; precios de referencia Methanex y tarifa Perú Osinergmin descritos en el artículo V32.')
+    st.caption('Fuentes de supuestos: Excel V32, hoja Economía; precios de referencia Methanex y tarifa Perú Osinergmin descritos en el artículo V33.')
 
 elif view=='Bibliografía y matrices':
     st.caption('04 / FUENTES DEL GRUPO 02')
@@ -179,17 +182,17 @@ elif view=='Bibliografía y matrices':
     st.subheader('Trazabilidad bibliográfica → modelo')
     st.dataframe([{'Referencia':e['Autores']+' ('+str(e['Año'])+')','Modelo o dato':e['Ecuación o datos y unidades'],'Aplicación':e['Aplicación en Colab / artículo'],'Límite':e['Validez']} for e in data['bibliografia']],hide_index=True,use_container_width=True)
     st.subheader('Matriz de 14 correcciones')
-    st.caption('V32 diferencia Comprobado, Documentado y Pendiente (7/6/1), según el dictamen del profesor.')
+    st.caption('Revisión V33: 8 Comprobado, 6 Documentado y 0 Pendiente. Colab y recálculo nominal documentados; no es validación experimental integral.')
     st.dataframe(data['correcciones'],hide_index=True,use_container_width=True)
     st.download_button('Descargar matriz de correcciones CSV',(ROOT/'data'/'matriz_14_correcciones_v32.csv').read_bytes(),'matriz_14_correcciones_v32.csv','text/csv')
-    with st.expander('Referencias completas del artículo V32 (29)'):
+    with st.expander('Referencias completas del artículo V33 (29)'):
         for r in data['referencias_completas']:
             st.write('['+str(r['numero'])+'] '+r['referencia'])
         st.download_button('Descargar referencias CSV',(ROOT/'data'/'referencias_completas_v32.csv').read_bytes(),'referencias_v31.csv','text/csv')
     st.caption(data['alcance'])
-    st.subheader('Documentos de la entrega V32')
-    for name,label,mime in [('articulo_v32.pdf','Artículo científico (PDF)','application/pdf'),('matriz_v32.pdf','Matriz de correcciones (PDF)','application/pdf'),('verificacion_v32.pdf','Informe de verificación (PDF)','application/pdf'),('resultados_v32.xlsx','Resultados V32 (Excel)','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),('colab_v32.ipynb','Colab V32 (ipynb)','application/x-ipynb+json')]:
-        st.download_button(label,(ROOT/'documentos'/name).read_bytes(),name,mime=mime)
+    st.subheader('Documentos de la entrega V33')
+    for name,label,mime in [('articulo_v32.pdf','Artículo científico V33 (PDF)','application/pdf'),('matriz_v32.pdf','Matriz de correcciones (PDF)','application/pdf'),('verificacion_v32.pdf','Informe de cierre documental V33 (PDF)','application/pdf'),('resultados_v32.xlsx','Resultados V32 (Excel)','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),('colab_v32.ipynb','Colab V32 (ipynb)','application/x-ipynb+json')]:
+        st.download_button(label,(ROOT/'documentos'/name).read_bytes(),'Articulo_Biodiesel_Grupo02_V33.pdf' if name=='articulo_v32.pdf' else name,mime=mime)
     st.caption('El Colab requiere el ZIP suplementario con sus DWXMZ para auditoría completa; no está embebido en esta página pública.')
 
 

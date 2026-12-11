@@ -35,6 +35,6 @@ class TestEconomic(unittest.TestCase):
         self.assertEqual(len(d['correcciones']),14)
         self.assertEqual(len(d['referencias_completas']),29)
         self.assertTrue(all(b['enlace'].startswith('https://doi.org/') for b in d['bibliografia']))
-        self.assertEqual({s: sum(x['Estado']==s for x in d['correcciones']) for s in ['Comprobado','Documentado','Pendiente']}, {'Comprobado':7,'Documentado':6,'Pendiente':1})
+        self.assertEqual({s: sum(x['Estado']==s for x in d['correcciones']) for s in ['Comprobado','Documentado','Pendiente']}, {'Comprobado':8,'Documentado':6,'Pendiente':0})
 
 if __name__=='__main__':unittest.main()

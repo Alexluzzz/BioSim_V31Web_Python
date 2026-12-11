@@ -1,6 +1,6 @@
 {
-  "fuente": "Artículo V32 verificado y Excel profesional V32 (Matriz bibliográfica y Matriz 14); nombres y correcciones del Grupo 02.",
-  "fecha_corte": "10/12/2026",
+  "fuente": "Artículo editorial V33 y paquete científico V32; evidencia del 11/12/2026.",
+  "fecha_corte": "11/12/2026",
   "bibliografia": [
     {
       "Autores": "Encinar et al.",
@@ -108,8 +108,8 @@
       "N.º": 3,
       "Observación": "Convergencia reciclo R-1",
       "Estado": "Documentado",
-      "Cambio incorporado": "R-1 nominal R=1,00 convergente; el error de R=0,90 pertenece a otra corrida.",
-      "Evidencia": "XML V31: 0,000395841 kg/h; captura R=0,90: 0,0000682412. Historia completa no disponible.",
+      "Cambio incorporado": "Convergencia de R-1 cotejada en los cuatro estados nativos; capturas históricas separadas.",
+      "Evidencia": "Cuatro DWXMZ: R-1 Converged=true; |m13−m14| ≤ 0,00016732 kg/h. Tolerancia 0,0036 kg/h; sin historial íntegro.",
       "Evidencia y alcance": "Alcance y límites de la evidencia declarados."
     },
     {
@@ -141,7 +141,7 @@
       "Observación": "Columna DCOL-1 y VLE",
       "Estado": "Documentado",
       "Cambio incorporado": "DCOL-1 con 12 etapas, perfil V31 y 4 puntos de reflujo; VLE binario parcial.",
-      "Evidencia": "R=0,80/1,10 sin R-1 acreditado; R=0,90/1,00 sí; Oliveira 14 pares, MAE 2,4575 K.",
+      "Evidencia": "DCOL-1 y R-1 documentados en cuatro DWXMZ: R = 0,80; 0,90; 1,00 y 1,10. Lectura XML, no reejecución DWSIM. Oliveira: 14 pares, MAE 2,4575 K.",
       "Evidencia y alcance": "Alcance y límites de la evidencia declarados."
     },
     {
@@ -155,18 +155,18 @@
     {
       "N.º": 9,
       "Observación": "Código reproducible",
-      "Estado": "Pendiente",
-      "Cambio incorporado": "Paquete de datos/ZIP y Colab V32 organizados, hashes verificados y JSON regenerados.",
-      "Evidencia": "Scripts y nativos incluidos; faltan prueba íntegra desde instalación limpia y reejecución DWSIM.",
-      "Evidencia y alcance": "Se conserva la prueba externa pendiente de acuerdo con la matriz V32."
+      "Estado": "Comprobado",
+      "Cambio incorporado": "Instalación limpia en Windows, Colab externo y recálculo nominal documentados.",
+      "Evidencia": "Registros de instalación limpia: Python 3.13.17 (64 bits); seis dependencias directas fijadas, 20 hashes, 58 pruebas PFR, seis scripts correctos y cuatro reflujos auditados. Colab y recálculo nominal documentados.",
+      "Evidencia y alcance": "Auditoría numérica; Python no reejecuta DWSIM ni valida experimentalmente."
     },
     {
       "N.º": 10,
       "Observación": "Diagramas PFD",
       "Estado": "Documentado",
-      "Cambio incorporado": "Diagramas BASE y MEJORADO conservados, etiquetas y límites descritos.",
-      "Evidencia": "PFD en artículo y XML; comprobación visual independiente de 26 conexiones no acreditada.",
-      "Evidencia y alcance": "Alcance y límites de la evidencia declarados."
+      "Cambio incorporado": "Figuras 1 y 2 redibujadas con leyenda y etiquetas nativas.",
+      "Evidencia": "26 conexiones cotejadas en XML original y recalculado; vistas DWSIM completas de baja resolución y capturas parciales en suplemento.",
+      "Evidencia y alcance": "Cotejo XML, no inspección visual independiente del simulador."
     },
     {
       "N.º": 11,
@@ -196,9 +196,9 @@
       "N.º": 14,
       "Observación": "Artículo y anexos",
       "Estado": "Documentado",
-      "Cambio incorporado": "Artículo en dos columnas con ecuaciones, límites y suplemento V32 enlazado.",
-      "Evidencia": "Word/PDF 10 páginas, datos y scripts reproducibles; validaciones experimentales solo parciales.",
-      "Evidencia y alcance": "Alcance y límites de la evidencia declarados."
+      "Cambio incorporado": "Artículo editorial V33 en dos columnas; suplemento científico V32 actualizado.",
+      "Evidencia": "Word/PDF, código y evidencias integrados. DOI, autoría CRediT y revista por confirmar.",
+      "Evidencia y alcance": "No validación experimental integral ni envío editorial."
     }
   ],
   "referencias_completas": [
@@ -377,6 +377,6 @@
       "enlace": "https://doi.org/10.1021/ie901379x"
     }
   ],
-  "alcance": "La matriz V32 diferencia 7 observaciones Comprobado, 6 Documentado y 1 Pendiente. Una coincidencia entre códigos no implica validación experimental. Las citas deben cotejarse con las publicaciones originales.",
+  "alcance": "La matriz V33 (datos V32) diferencia 8 observaciones Comprobado, 6 Documentado y 0 Pendiente. La instalación limpia de seis dependencias directas fijadas se documentó en Windows. Una coincidencia entre códigos no implica validación experimental. Las citas deben cotejarse con las publicaciones originales.",
   "version": "V32"
 }
