@@ -263,9 +263,20 @@ function renderTeam(data){
   const authors=$('coverAuthors');
   if(authors&&Array.isArray(data.autores)){
     authors.replaceChildren();
-    for(const name of data.autores){const item=document.createElement('li');item.textContent=name;authors.appendChild(item);}
+    for(const name of data.autores){
+      const item=document.createElement('li');
+      item.appendChild(document.createTextNode(name));
+      const orcid=(data.orcid_autores||{})[name];
+      if(orcid){
+        const a=document.createElement('a');a.className='cover-orcid';
+        a.href='https://orcid.org/'+orcid;a.target='_blank';a.rel='noopener noreferrer';
+        a.textContent='ORCID: '+orcid;item.appendChild(a);
+      }
+      authors.appendChild(item);
+    }
   }
   if($('coverAdvisor'))$('coverAdvisor').textContent=data.asesor||'Dr. Raymundo Máximo del Carmen Carranza Noriega';
+  const oa=$('advisorOrcid');if(oa&&data.orcid_asesor){oa.textContent='ORCID: '+data.orcid_asesor;oa.href='https://orcid.org/'+data.orcid_asesor;}
   if($('coverInstitution'))$('coverInstitution').textContent=(data.universidad||'Universidad Nacional del Callao')+' · '+(data.facultad||'Ingeniería Química');
 }
 

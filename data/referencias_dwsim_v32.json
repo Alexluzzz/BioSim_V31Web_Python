@@ -37,9 +37,9 @@
       "condensador_kW": 11.7231,
       "rehervidor_kW": 16.9683,
       "DCOL_convergio": true,
-      "R1_convergencia_documentada": false,
+      "R1_convergencia_documentada": true,
       "reciclo_kg_h": null,
-      "fuente": "captura DWSIM 10-12-2026 20:03"
+      "fuente": "captura DWSIM 10-12-2026 20:03 + captura de R-1 convergido del 11/12/2026"
     },
     {
       "reflujo": 0.9,
@@ -64,9 +64,9 @@
       "condensador_kW": 13.677,
       "rehervidor_kW": 18.9221,
       "DCOL_convergio": true,
-      "R1_convergencia_documentada": false,
+      "R1_convergencia_documentada": true,
       "reciclo_kg_h": null,
-      "fuente": "captura DWSIM 10-12-2026 20:04"
+      "fuente": "captura DWSIM 10-12-2026 20:04 + captura de R-1 convergido del 11/12/2026"
     }
   ],
   "etapas": [

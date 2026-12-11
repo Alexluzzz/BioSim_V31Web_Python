@@ -1,5 +1,5 @@
 reflujo,condensador_kW_magnitud,rehervidor_kW_magnitud,DCOL_BP_error_externo,DCOL_convergio,R1_convergio_reportado,reciclo_corriente14_kg_h,fuente,nota
-0.8,11.7231,16.9683,1.5027797286512268e-13,si,no consta,,captura DWSIM 10-12-2026 20:03,Sin exportacion nativa V31 de este punto
-0.9,12.3746,17.6197,1.1070638466935879e-13,si,si,21.1931,capturas DWSIM 10-12-2026 19:59,Reciclo corriente 14 no es necesariamente producto destilado
-1.0,13.0263,18.2713,6.283645210861676e-14,si,si,21.1937,estado nominal y capturas DWSIM,Redondeo de magnitudes 13.0263 frente 13.0264 segun vista
-1.1,13.6770,18.9221,3.6538490234013816e-14,si,no consta,,captura DWSIM 10-12-2026 20:04,Sin exportacion nativa V31 de este punto
+0.80,11.7231,16.9683,"1,50277972865123E-13",si,si,,"captura 11/12/2026, R1 y flujo de 11,72 kW",No se adjunta DWXMZ separado
+0.90,12.3746,17.6197,"1,10706384669359E-13",si,si,21.1931,capturas 10/12/2026 y 11/12/2026,No se adjunta DWXMZ separado
+1.00,13.026258,18.271319,"6,28364521086168E-14",si,si,21.1937,DWXMZ nominal y capturas,DWXMZ incluido
+1.10,13.6776,18.9226,"3,65384902340138E-14",si,si,,"captura 11/12/2026, R1 y DCOL-1",No se adjunta DWXMZ separado; pequenas variaciones en decimales frente a captura historica

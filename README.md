@@ -4,10 +4,10 @@ Aplicación web gratuita con Python estándar, interfaz propia HTML/CSS/JS y sop
 
 ## Portada
 
-- Gilmar Alexis Avila Bejarano
-- Flavia Valeri Pineda Castro
-- Eferson Vidal Yauri Altamirano
-- Asesor del artículo científico: **Dr. Raymundo Máximo del Carmen Carranza Noriega** (nombre proporcionado por el grupo).
+- Gilmar Alexis Avila Bejarano · ORCID: 0009-0003-8260-9564
+- Flavia Valery Pineda Castro · ORCID: 0009-0000-7863-2647
+- Eferson Vidal Yauri Altamirano · ORCID: https://orcid.org/0009-0007-8255-6721
+- Asesor del artículo científico: **Dr. Raymundo Máximo del Carmen Carranza Noriega** · ORCID: 0000-0002-6231-3104 (nombre proporcionado por el grupo).
 
 ## Cambios respecto a BioSim V31.3
 
@@ -62,3 +62,5 @@ Si el repositorio conservaba archivos antiguos V31 como `data/economia_v31.json`
 Desde la raíz, con Python 3.10+: `python -m unittest discover -s tests -v`.
 
 **Estructura**: `app.py` servidor API, `web/` interfaz, `core/pfr.py` y `core/economia.py` cálculos, `data/` información nominal y matrices, `documentos/` archivos V32 públicos, `tests/` auditorías.
+
+> ORCID de Eferson Vidal Yauri Altamirano: https://orcid.org/0009-0007-8255-6721 (proporcionado por el integrante).

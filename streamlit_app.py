@@ -43,10 +43,13 @@ if view=='Portada':
     a,b=st.columns([1.5,1])
     with a:
         st.subheader('Autores del artículo — Grupo 02')
-        for n in t['autores']: st.markdown('- '+n)
+        for n in t['autores']:
+            author_id=t.get('orcid_autores',{}).get(n)
+            st.markdown('- '+n+(f' · [ORCID: {author_id}](https://orcid.org/{author_id})' if author_id else ''))
     with b:
         st.subheader('Asesor del artículo científico')
         st.markdown('**'+t['asesor']+'**')
+        st.markdown(f"[ORCID: {t['orcid_asesor']}](https://orcid.org/{t['orcid_asesor']})")
         st.caption(t['curso']+' · '+t['periodo'])
     st.info('Los datos DWSIM son estados guardados; las predicciones PFR y las cuentas económicas son modelos Python. No constituye validación experimental integral ni evaluación de rentabilidad.')
 
@@ -116,7 +119,7 @@ elif view=='Resultados DWSIM':
     with c1:
         st.subheader('Cargas de DCOL-1 frente al reflujo')
         st.line_chart(REF['barrido'],x='reflujo',y=['condensador_kW','rehervidor_kW'])
-        st.caption('Magnitudes absolutas de kW. R-1 verificado específicamente para reflujo 0,9 y 1,0.')
+        st.caption('Magnitudes absolutas de kW. DCOL-1 y R-1: convergencia documentada para reflujos 0,80, 0,90, 1,00 y 1,10. DWXMZ individual incluido solo para R=1,00.')
     with c2:
         st.subheader('Temperatura por etapa')
         st.line_chart(REF['etapas'],x='numero',y='temperatura_C',x_label='Etapa',y_label='T (°C)')
